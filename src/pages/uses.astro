@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const updated = new Date("2026-06-03");
+const updated = new Date("2026-12-16");
 const dateFormat = new Intl.DateTimeFormat("en-AU", { dateStyle: "long" });
 
 const sections: {
@@ -12,19 +12,24 @@ const sections: {
     title: "Software",
     items: [
       {
+        label: "AI Tooling",
+        name: "Claude Code CLI",
+        note: "I love it and hate it at the same time.",
+      },
+      {
         label: "Editing code",
         name: "VSCode",
-        note: "I've tried to switch to Neovim but it didn't stick.",
+        note: "Yes, I still use it. I've tried a few though.",
       },
       {
         label: "Terminal",
-        name: "Mac Terminal",
-        note: "I don't have enough RAM. iTerm at work.",
+        name: "Ghostty",
+        note: "Switched from iTerm and never looked back.",
       },
       {
         label: "Shell",
         name: "Zsh",
-        note: "No plugin manager, it's all handwritten. Starship prompt.",
+        note: `No plugin manager, it's all <a href="https://github.com/benschem/dotfiles" target="_blank" rel="noopener noreferrer">handwritten</a>. Starship prompt.`,
       },
       {
         label: "Containers",
@@ -42,14 +47,9 @@ const sections: {
         note: "Vastly prefer the dev tools compared to Safari.",
       },
       {
-        label: "AI Tooling",
-        name: "Claude Code Max",
-        note: "I love it and hate it at the same time.",
-      },
-      {
-        label: "Listening to music",
-        name: "Spotify",
-        note: "Indie pop, house, pop punk, metalcore.",
+        label: "Tunes",
+        name: "Apple Music",
+        note: "Longtime Spotify user who switched for the interface.",
       },
       {
         label: "Chatting",
@@ -88,8 +88,8 @@ const sections: {
       },
       {
         label: "Media Server",
-        name: "Raspberry Pi",
-        note: "Tiny but mighty paired with an Apple TV.",
+        name: "HP EliteDesk 800 G5 Mini",
+        note: "Tiny but mighty, uses little power.",
       },
     ],
   },
@@ -156,7 +156,7 @@ const sections: {
               <li>
                 {/* {item.label && {item.label}:{" "}<strong>{item.name}</strong> - {item.note}} */}
                 {item.label && <>{item.label}: </>}
-                <strong>{item.name}</strong> - {item.note}
+                <strong>{item.name}</strong> - <Fragment set:html={item.note} />
               </li>
             ))}
           </ul>
