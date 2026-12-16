@@ -4,6 +4,11 @@
 
 ## MVP — ship v2
 
+### Contact form (bug)
+
+[ ] set `form.noValidate = true` from the script in `ContactForm.astro` — native constraint validation runs before the `submit` event, so on an invalid form the browser blocks submission and shows its own single-field bubble, and the submit listener never fires: the custom messages and the focus-first-invalid scroll are unreachable code today, and only the blur path ever shows them. must be set from JS, never as a markup attribute, or the no-JS path loses its only validation. found while porting this form to tjm-electrics, fixed there
+[ ] verify after the fix: click send on an empty form and confirm every invalid field shows its own message at once, rather than one native browser bubble
+
 ### Contact form (post-deploy)
 
 [ ] verify Forms tab shows the registered `contact` form after first deploy
