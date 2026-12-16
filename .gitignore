@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local-only draft posts — never committed
+*.local.md
+*.local.mdx
+
 # macOS-specific files
 .DS_Store
 
